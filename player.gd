@@ -24,6 +24,7 @@ func _physics_process(delta):
 		launch_rocket()
 
 func shoot():
+	Audio.play(weapon.fire_sound)
 	for angle in weapon.angles:
 		var bullet = bullet_scene.instantiate()
 		bullet.weapon = weapon
@@ -40,6 +41,7 @@ func take_damage():
 		return
 
 	lives -= 1
+	Audio.play("player_hit")
 	print("Còn ", lives, " mạng")
 
 	if lives <= 0:
@@ -56,6 +58,7 @@ func take_damage():
 	
 func launch_rocket():
 	rockets -= 1
+	Audio.play("rocket_launch")
 	print("Còn ", rockets, " tên lửa")
 	var rocket = rocket_scene.instantiate()
 	get_parent().add_child(rocket)

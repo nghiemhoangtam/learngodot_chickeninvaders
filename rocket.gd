@@ -33,6 +33,7 @@ func plan_path():
 	middle = (start + target) / 2 + side
 
 func explode():
+	Audio.play("rocket_explosion")
 	var explosion = explosion_scene.instantiate()
 	explosion.position = global_position
 	get_tree().current_scene.add_child(explosion)

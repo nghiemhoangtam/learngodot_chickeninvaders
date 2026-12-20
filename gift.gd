@@ -16,4 +16,5 @@ func _physics_process(delta):
 func _on_body_entered(body):
 	if body.has_method("pick_weapon"):
 		body.pick_weapon(weapon)
+		Audio.play("pickup_gift")
 		queue_free()

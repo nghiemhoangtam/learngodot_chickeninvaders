@@ -8,4 +8,5 @@ extends Resource
 @export var speed = 700.0
 @export var fire_delay = 0.25
 @export var angles: Array[float] = [0.0]   # mỗi góc là một viên đạn
+@export var fire_sound = ""   # tên tiếng bắn trong Audio
 @export var pierce = false   # true: xuyên qua gà

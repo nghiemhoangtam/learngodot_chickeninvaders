@@ -6,7 +6,8 @@
 
 [resource]
 script = ExtResource("1")
-name = "Đạn thường"
+name = "Plasma"
 bullet_texture = ExtResource("2")
 gift_texture = ExtResource("3")
 fire_delay = 0.2
+fire_sound = "shoot_plasma"

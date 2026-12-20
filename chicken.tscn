@@ -6,7 +6,7 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_isa2u"]
 
-[node name="Chiken" type="Area2D" unique_id=66216359 groups=["chickens"]]
+[node name="Chicken" type="Area2D" unique_id=66216359 groups=["chickens"]]
 script = ExtResource("1_45cuv")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1803284939]

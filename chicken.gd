@@ -45,7 +45,9 @@ func take_damage(amount):
 
 	health -= amount
 	if health <= 0:
+		Audio.play("chicken_cluck", 0.15)
 		queue_free()
 	else:
+		Audio.play("chicken_hit")
 		modulate = Color(1, 0.4, 0.4)
 		create_tween().tween_property(self, "modulate", Color.WHITE, 0.15)

@@ -12,4 +12,5 @@ gift_texture = ExtResource("3")
 damage = 2
 speed = 1100.0
 fire_delay = 0.5
+fire_sound = "shoot_laser"
 pierce = true
