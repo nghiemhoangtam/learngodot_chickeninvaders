@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="76" viewBox="0 0 44 76">
+  <defs>
+    <radialGradient id="h" cx="22" cy="20" r="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7df9ff" stop-opacity="0.95"/><stop offset="0.6" stop-color="#2f7bff" stop-opacity="0.45"/><stop offset="1" stop-color="#4b3bff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="t" x1="22" y1="14" x2="22" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7df9ff"/><stop offset="0.45" stop-color="#2f7bff" stop-opacity="0.85"/><stop offset="1" stop-color="#4b3bff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="w" x1="0" y1="10" x2="0" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b6a8ff"/><stop offset="1" stop-color="#4b3bff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- vầng sáng -->
+  <circle cx="22" cy="20" r="22" fill="url(#h)"/>
+  <!-- hai cánh lửa hai bên -->
+  <path d="M5 16 C3 32 9 46 13 58 C14 42 14 28 12 16 Z" fill="url(#w)"/>
+  <path d="M39 16 C41 32 35 46 31 58 C30 42 30 28 32 16 Z" fill="url(#w)"/>
+  <!-- đuôi chính -->
+  <path d="M8 20 C8 38 17 56 22 76 C27 56 36 38 36 20 Z" fill="url(#t)"/>
+  <!-- vòng năng lượng -->
+  <circle cx="22" cy="20" r="13" fill="none" stroke="#c9fbff" stroke-width="2" opacity="0.8"/>
+  <!-- lõi -->
+  <circle cx="22" cy="20" r="10" fill="#5ff0ff"/>
+  <path d="M16 20 C16 34 21 46 22 54 C23 46 28 34 28 20 Z" fill="#ffffff"/>
+  <circle cx="22" cy="19" r="7" fill="#ffffff"/>
+  <!-- tia sáng mũi -->
+  <path d="M22 0 L25 12 L22 10 L19 12 Z" fill="#e8fdff"/>
+</svg>

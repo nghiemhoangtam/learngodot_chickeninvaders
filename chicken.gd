@@ -1,6 +1,11 @@
 extends Area2D
 
 @export var type: ChickenType
+@export var drumstick_scene: PackedScene
+@export var drumstick_texture: Texture2D
+@export var roast_texture: Texture2D
+@export_range(0.0, 1.0) var drumstick_chance = 0.35
+@export_range(0.0, 1.0) var roast_chance = 0.02
 var health = 1
 var time = 0.0
 var phase =0.0
@@ -46,8 +51,30 @@ func take_damage(amount):
 	health -= amount
 	if health <= 0:
 		Audio.play("chicken_cluck", 0.15)
+		drop_loot()
 		queue_free()
 	else:
 		Audio.play("chicken_hit")
 		modulate = Color(1, 0.4, 0.4)
 		create_tween().tween_property(self, "modulate", Color.WHITE, 0.15)
+
+
+func drop_loot():
+	var r = randf()
+	var value = 0
+	var tex: Texture2D
+	if r < roast_chance:
+		value = 3
+		tex = roast_texture
+	elif r < roast_chance + drumstick_chance:
+		value = 1
+		tex = drumstick_texture
+	else:
+		return
+
+	var drop = drumstick_scene.instantiate()
+	drop.value = value
+	drop.texture = tex
+	drop.position = global_position
+	# thêm vào cảnh chính, không thêm vào Flock để đùi không bị cuốn theo đàn
+	get_tree().current_scene.add_child(drop)
