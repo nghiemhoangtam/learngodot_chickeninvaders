@@ -30,6 +30,7 @@ var music_player: AudioStreamPlayer
 
 
 func _ready():
+	process_mode = Node.PROCESS_MODE_ALWAYS   # pause (Game Over) không cắt tiếng đang phát và nhạc nền
 	for i in POOL_SIZE:
 		var p := AudioStreamPlayer.new()
 		p.bus = "SFX"

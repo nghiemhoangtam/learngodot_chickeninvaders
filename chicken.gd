@@ -1,5 +1,7 @@
 extends Area2D
 
+signal died   # gà vừa chết (Flock dùng để đếm gà còn sống)
+
 @export var type: ChickenType
 @export var drumstick_scene: PackedScene
 @export var drumstick_texture: Texture2D
@@ -52,6 +54,7 @@ func take_damage(amount):
 	if health <= 0:
 		Audio.play("chicken_cluck", 0.15)
 		drop_loot()
+		died.emit()
 		queue_free()
 	else:
 		Audio.play("chicken_hit")

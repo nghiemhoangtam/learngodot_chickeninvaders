@@ -11,6 +11,12 @@ var invincible = false
 const DRUMSTICKS_PER_ROCKET = 10
 var drumsticks = 0   # tiến độ hiện tại, 0..9
 
+# --- Báo ra ngoài cho HUD (chỉ phát khi giá trị đổi)
+signal lives_changed(value)
+signal rockets_changed(value)
+signal drumsticks_changed(value)
+signal died   # hết mạng
+
 # --- Nâng cấp đạn (cấp và tiến độ thuộc về người chơi, dùng chung cho 3 loại đạn)
 signal leveled_up(new_level)
 const MAX_LEVEL = 10
@@ -118,6 +124,8 @@ func pick_drumstick(value):
 	while drumsticks >= DRUMSTICKS_PER_ROCKET:
 		drumsticks -= DRUMSTICKS_PER_ROCKET
 		rockets += 1
+		rockets_changed.emit(rockets)
+	drumsticks_changed.emit(drumsticks)
 	Audio.play("pickup_drumstick" if value == 1 else "pickup_roast")
 	print("Đùi: ", drumsticks, "/", DRUMSTICKS_PER_ROCKET, ", tên lửa: ", rockets)
 
@@ -126,13 +134,14 @@ func take_damage():
 		return
 
 	lives -= 1
+	lives_changed.emit(lives)
 	level = max(level - LEVELS_LOST_ON_DEATH, 1)
 	gift_progress = 0
 	Audio.play("player_hit")
 	print("Còn ", lives, " mạng")
 
 	if lives <= 0:
-		get_tree().reload_current_scene.call_deferred()   # hết mạng: chơi lại
+		died.emit()   # hết mạng: Main hiện màn Game Over
 		return
 
 	# Nhấp nháy và bất tử trong 1.5 giây
@@ -145,6 +154,7 @@ func take_damage():
 	
 func launch_rocket():
 	rockets -= 1
+	rockets_changed.emit(rockets)
 	Audio.play("rocket_launch")
 	print("Còn ", rockets, " tên lửa")
 	var rocket = rocket_scene.instantiate()

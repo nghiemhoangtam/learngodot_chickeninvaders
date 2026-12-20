@@ -14,6 +14,8 @@
 [ext_resource type="Resource" uid="uid://bn4rcv04ev04o" path="res://images/weapons/spread.tres" id="6_yaehf"]
 [ext_resource type="PackedScene" uid="uid://bptbgce1wtghq" path="res://egg.tscn" id="7_272bh"]
 [ext_resource type="Texture2D" uid="uid://dmid7uxbwyn5f" path="res://images/background.png" id="7_w48qg"]
+[ext_resource type="PackedScene" path="res://hud.tscn" id="8_hud"]
+[ext_resource type="PackedScene" path="res://game_over.tscn" id="9_go"]
 
 [node name="Main" type="Node2D" unique_id=901148368]
 script = ExtResource("1_5vw27")
@@ -31,3 +33,7 @@ script = ExtResource("2_0xm2m")
 chicken_scene = ExtResource("3_7mycd")
 row_types = Array[ExtResource("4_272bh")]([ExtResource("5_5vw27"), ExtResource("5_5vw27"), ExtResource("6_kek77")])
 egg_scene = ExtResource("7_272bh")
+
+[node name="HUD" parent="." instance=ExtResource("8_hud")]
+
+[node name="GameOver" parent="." instance=ExtResource("9_go")]
