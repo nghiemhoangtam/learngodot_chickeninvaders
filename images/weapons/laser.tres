@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponType" format=3 uid="uid://dww0ti4mnvd2v"]
+
+[ext_resource type="Script" uid="uid://dy7qojv1jbjcs" path="res://images/weapons/weapon_type.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://b0al6rnxl6ghq" path="res://images/weapons/laser.svg" id="2"]
+[ext_resource type="Texture2D" uid="uid://jqbmyp6sl281" path="res://images/weapons/gift_laser.svg" id="3"]
+
+[resource]
+script = ExtResource("1")
+name = "Laser"
+bullet_texture = ExtResource("2")
+gift_texture = ExtResource("3")
+damage = 2
+speed = 1100.0
+fire_delay = 0.5
+pierce = true

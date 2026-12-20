@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ChickenType" format=3 uid="uid://xjonmfu1l7xg"]
+
+[ext_resource type="Script" uid="uid://h4utpl85gtgh" path="res://images/chickens/chicken_type.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://clref3cgbf4cc" path="res://images/chickens/chick.svg" id="2"]
+[ext_resource type="Texture2D" uid="uid://dfbe7fxt7s1xr" path="res://images/chickens/frames/chick_0.svg" id="3"]
+[ext_resource type="Texture2D" uid="uid://d1t7cluf3h4c2" path="res://images/chickens/frames/chick_1.svg" id="4"]
+[ext_resource type="Texture2D" uid="uid://bl8gef6yk68mm" path="res://images/chickens/frames/chick_2.svg" id="5"]
+[ext_resource type="Texture2D" uid="uid://c0h7xxlgqamc5" path="res://images/chickens/frames/chick_3.svg" id="6"]
+
+[resource]
+script = ExtResource("1")
+name = "Gà con"
+texture = ExtResource("2")
+radius = 20.0
+frames = Array[Texture2D]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

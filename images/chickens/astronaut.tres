@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ChickenType" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://images/chickens/chicken_type.gd" id="1"]
+[ext_resource type="Texture2D" path="res://images/chickens/astronaut.svg" id="2"]
+[ext_resource type="Texture2D" path="res://images/chickens/frames/astronaut_0.svg" id="3"]
+[ext_resource type="Texture2D" path="res://images/chickens/frames/astronaut_1.svg" id="4"]
+[ext_resource type="Texture2D" path="res://images/chickens/frames/astronaut_2.svg" id="5"]
+[ext_resource type="Texture2D" path="res://images/chickens/frames/astronaut_3.svg" id="6"]
+
+[resource]
+script = ExtResource("1")
+name = "Gà phi hành gia"
+texture = ExtResource("2")
+health = 4
+radius = 32.0
+frames = Array[Texture2D]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

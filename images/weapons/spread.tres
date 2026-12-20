@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponType" format=3 uid="uid://bn4rcv04ev04o"]
+
+[ext_resource type="Script" uid="uid://dy7qojv1jbjcs" path="res://images/weapons/weapon_type.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://c3wls3o416tyk" path="res://images/weapons/spread.svg" id="2"]
+[ext_resource type="Texture2D" uid="uid://de0axwgrw5gb5" path="res://images/weapons/gift_spread.svg" id="3"]
+
+[resource]
+script = ExtResource("1")
+name = "Đạn chùm"
+bullet_texture = ExtResource("2")
+gift_texture = ExtResource("3")
+speed = 650.0
+fire_delay = 0.35
+angles = Array[float]([-12.0, 0.0, 12.0])

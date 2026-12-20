@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c820lpryivp7q"]
+
+[ext_resource type="Script" uid="uid://by8nxg6xm536s" path="res://gift.gd" id="1_evnnm"]
+[ext_resource type="Texture2D" uid="uid://bu47ih2pcbq28" path="res://images/weapons/gift.svg" id="2_cavs1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_272bh"]
+radius = 26.0
+
+[node name="Gift" type="Area2D" unique_id=1250772359]
+script = ExtResource("1_evnnm")
+
+[node name="Box" type="Sprite2D" parent="." unique_id=1074837718]
+texture = ExtResource("2_cavs1")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1141911483]
+scale = Vector2(0.5, 0.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1300226192]
+shape = SubResource("CircleShape2D_272bh")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=667506333]

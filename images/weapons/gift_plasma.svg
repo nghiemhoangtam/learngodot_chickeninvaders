@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 104 104">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa0ff"/><stop offset="1" stop-color="#1e4fc8"/></linearGradient>
+<linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cb8ff"/><stop offset="1" stop-color="#3b6fe0"/></linearGradient>
+<linearGradient id="rib" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d8dcef"/><stop offset="0.5" stop-color="#ffffff"/><stop offset="1" stop-color="#c4c9e0"/></linearGradient>
+</defs>
+<rect x="12" y="44" width="80" height="52" rx="6" fill="url(#body)" stroke="#0e2a78" stroke-width="2.5"/>
+<rect x="45" y="44" width="14" height="52" fill="url(#rib)"/>
+<rect x="6" y="32" width="92" height="20" rx="5" fill="url(#lid)" stroke="#0e2a78" stroke-width="2.5"/>
+<rect x="45" y="32" width="14" height="20" fill="url(#rib)"/>
+<path d="M52 32 C38 30 24 22 28 12 C32 4 46 12 52 32 Z" fill="url(#rib)" stroke="#0e2a78" stroke-width="2" stroke-linejoin="round"/>
+<path d="M52 32 C66 30 80 22 76 12 C72 4 58 12 52 32 Z" fill="url(#rib)" stroke="#0e2a78" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="52" cy="32" r="6" fill="#ffffff" stroke="#0e2a78" stroke-width="2"/>
+<circle cx="52" cy="54" r="26" fill="#0d1233" stroke="#ffffff" stroke-width="3"/>
+</svg>

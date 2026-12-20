@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://vv4cu1s4bm7e"]
+
+[ext_resource type="Script" uid="uid://b0c400qqd6itx" path="res://rocket.gd" id="1_fj03e"]
+[ext_resource type="Texture2D" uid="uid://pm1kmtadcccf" path="res://images/rocket.svg" id="2_5gt1y"]
+[ext_resource type="PackedScene" uid="uid://dji1jgrv07lqf" path="res://explosion.tscn" id="2_r2l15"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5gt1y"]
+
+[node name="Rocket" type="Area2D" unique_id=1613777798]
+script = ExtResource("1_fj03e")
+explosion_scene = ExtResource("2_r2l15")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=580185880]
+texture = ExtResource("2_5gt1y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1687138972]
+shape = SubResource("RectangleShape2D_5gt1y")
+
+[node name="Trail" type="CPUParticles2D" parent="." unique_id=1256434712]

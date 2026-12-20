@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WeaponType" format=3 uid="uid://ryu2tmhcw0fq"]
+
+[ext_resource type="Script" uid="uid://dy7qojv1jbjcs" path="res://images/weapons/weapon_type.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://c10o2wkaxuuu3" path="res://images/weapons/plasma.svg" id="2"]
+[ext_resource type="Texture2D" uid="uid://dkhp7y54gd1rm" path="res://images/weapons/gift_plasma.svg" id="3"]
+
+[resource]
+script = ExtResource("1")
+name = "Đạn thường"
+bullet_texture = ExtResource("2")
+gift_texture = ExtResource("3")
+fire_delay = 0.2

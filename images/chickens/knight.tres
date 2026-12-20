@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ChickenType" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://images/chickens/chicken_type.gd" id="1"]
+[ext_resource type="Texture2D" path="res://images/chickens/knight.svg" id="2"]
+[ext_resource type="Texture2D" path="res://images/chickens/frames/knight_0.svg" id="3"]
+[ext_resource type="Texture2D" path="res://images/chickens/frames/knight_1.svg" id="4"]
+[ext_resource type="Texture2D" path="res://images/chickens/frames/knight_2.svg" id="5"]
+[ext_resource type="Texture2D" path="res://images/chickens/frames/knight_3.svg" id="6"]
+
+[resource]
+script = ExtResource("1")
+name = "Gà hiệp sĩ"
+texture = ExtResource("2")
+health = 3
+radius = 30.0
+frames = Array[Texture2D]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])
