@@ -10,13 +10,15 @@ config_version=5
 
 [application]
 
-run/main_scene="uid://bn6b80q25bhta"
+run/main_scene="res://main_menu.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
 Audio="*res://audio.gd"
+Game="*res://game.gd"
+Scores="*res://scores.gd"
 
 [display]
 

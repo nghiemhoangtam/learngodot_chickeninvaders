@@ -3,19 +3,13 @@
 [ext_resource type="Script" uid="uid://dy7qojv1jbjcs" path="res://images/weapons/weapon_type.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://c10o2wkaxuuu3" path="res://images/weapons/plasma.svg" id="2"]
 [ext_resource type="Texture2D" uid="uid://dkhp7y54gd1rm" path="res://images/weapons/gift_plasma.svg" id="3"]
-
 [ext_resource type="Script" uid="uid://dlufn7gbr3wau" path="res://images/weapons/weapon_level.gd" id="lvl"]
-
-[ext_resource type="Texture2D" path="res://images/weapons/plasma_max.svg" id="max"]
+[ext_resource type="Texture2D" uid="uid://bvybpd44yknkt" path="res://images/weapons/plasma_max.svg" id="max"]
 
 [sub_resource type="Resource" id="Level_1"]
 script = ExtResource("lvl")
 damage = 1
 fire_delay = 0.2
-angles = Array[float]([0.0])
-offsets = Array[float]([0.0])
-bullet_scale = Vector2(1.0, 1.0)
-tint = Color(1, 1, 1, 1)
 note = "1 tia"
 
 [sub_resource type="Resource" id="Level_2"]
@@ -24,53 +18,45 @@ damage = 1
 fire_delay = 0.2
 angles = Array[float]([0.0, 0.0])
 offsets = Array[float]([-10.0, 10.0])
-bullet_scale = Vector2(1.0, 1.0)
-tint = Color(1, 1, 1, 1)
 note = "2 tia song song"
 
 [sub_resource type="Resource" id="Level_3"]
 script = ExtResource("lvl")
-damage = 1
+damage = 2
 fire_delay = 0.2
 angles = Array[float]([0.0, 0.0, 0.0])
 offsets = Array[float]([-18.0, 0.0, 18.0])
-bullet_scale = Vector2(1.0, 1.0)
-tint = Color(1, 1, 1, 1)
 note = "3 tia song song (mốc lớn 1)"
 
 [sub_resource type="Resource" id="Level_4"]
 script = ExtResource("lvl")
-damage = 1
+damage = 2
 fire_delay = 0.16
 angles = Array[float]([0.0, 0.0, 0.0])
 offsets = Array[float]([-18.0, 0.0, 18.0])
-bullet_scale = Vector2(1.0, 1.0)
-tint = Color(1, 1, 1, 1)
 note = "bắn nhanh hơn"
 
 [sub_resource type="Resource" id="Level_5"]
 script = ExtResource("lvl")
-damage = 2
+damage = 3
 fire_delay = 0.16
 angles = Array[float]([0.0, 0.0, 0.0])
 offsets = Array[float]([-18.0, 0.0, 18.0])
 bullet_scale = Vector2(1.2, 1.2)
-tint = Color(1, 1, 1, 1)
 note = "sát thương 2, đạn to hơn"
 
 [sub_resource type="Resource" id="Level_6"]
 script = ExtResource("lvl")
-damage = 2
+damage = 4
 fire_delay = 0.13
 angles = Array[float]([0.0, 0.0, 0.0])
 offsets = Array[float]([-18.0, 0.0, 18.0])
 bullet_scale = Vector2(1.2, 1.2)
-tint = Color(1, 1, 1, 1)
 note = "bắn nhanh hơn nữa"
 
 [sub_resource type="Resource" id="Level_7"]
 script = ExtResource("lvl")
-damage = 3
+damage = 4
 fire_delay = 0.13
 angles = Array[float]([0.0, 0.0, 0.0])
 offsets = Array[float]([-18.0, 0.0, 18.0])
@@ -80,7 +66,7 @@ note = "sát thương 3, đạn sáng hơn"
 
 [sub_resource type="Resource" id="Level_8"]
 script = ExtResource("lvl")
-damage = 3
+damage = 5
 fire_delay = 0.13
 angles = Array[float]([0.0, 0.0, 0.0, -5.0, 5.0])
 offsets = Array[float]([-18.0, 0.0, 18.0, -10.0, 10.0])
@@ -90,7 +76,7 @@ note = "thêm 2 tia tỏa nhẹ ±5°, tổng 5 tia (mốc lớn 2)"
 
 [sub_resource type="Resource" id="Level_9"]
 script = ExtResource("lvl")
-damage = 3
+damage = 5
 fire_delay = 0.1
 angles = Array[float]([0.0, 0.0, 0.0, -5.0, 5.0])
 offsets = Array[float]([-18.0, 0.0, 18.0, -10.0, 10.0])
@@ -100,13 +86,13 @@ note = "bắn nhanh hơn"
 
 [sub_resource type="Resource" id="Level_10"]
 script = ExtResource("lvl")
-damage = 3
+damage = 6
 fire_delay = 0.1
 angles = Array[float]([0.0, 0.0, 0.0, -5.0, 5.0])
 offsets = Array[float]([-18.0, 0.0, 18.0, -10.0, 10.0])
 bullet_scale = Vector2(1.1, 1.1)
-tint = Color(1.1, 1.2, 1.4, 1)
 texture = ExtResource("max")
+tint = Color(1.1, 1.2, 1.4, 1)
 note = "sát thương tối đa, hình đạn riêng plasma_max: vầng sáng, cánh lửa, lõi trắng (mốc cuối)"
 
 [resource]

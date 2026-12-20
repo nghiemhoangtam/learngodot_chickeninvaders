@@ -7,6 +7,8 @@ signal level_started(level, index)
 signal transition_started(next_level)
 signal transition_finished
 signal all_levels_finished
+signal wave_started(wave)
+signal wave_cleared(wave)
 
 @export var levels: Array[LevelData] = []
 
@@ -38,9 +40,11 @@ func start():
 				text += "\n" + wave.title
 			await hud.show_message(text, 2.0)
 
+			wave_started.emit(wave)
 			var node = wave.start(world)
 			await node.finished
 			node.queue_free()
+			wave_cleared.emit(wave)
 
 			var is_boss = wave is BossWave
 			await hud.show_message("Boss bị hạ!" if is_boss else "Wave hoàn thành!", 2.5)

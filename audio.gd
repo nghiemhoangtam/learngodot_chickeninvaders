@@ -20,6 +20,7 @@ var sounds := {
 	],
 	"player_hit": preload("res://audio/player_hit.wav"),
 	"pickup_gift": preload("res://audio/pickup_gift.wav"),
+	"pickup_coin": preload("res://audio/pickup_coin.wav"),
 	"level_up": preload("res://audio/level_up.wav"),   # lên cấp đạn
 }
 

@@ -29,9 +29,20 @@ func _spawn():
 	asteroid.radius = randf_range(wave.radius_range.x, wave.radius_range.y)
 	asteroid.speed = randf_range(wave.speed_range.x, wave.speed_range.y)
 	var width = get_viewport_rect().size.x
-	asteroid.position = Vector2(randf_range(40, width - 40), -asteroid.radius - 10)
-	# trôi hơi lệch sang bên cho đỡ đơn điệu
-	asteroid.drift = randf_range(-60, 60)
+	var dir = wave.direction
+	if dir == AsteroidWave.Direction.MIXED:
+		dir = [AsteroidWave.Direction.DOWN, AsteroidWave.Direction.LEFT, AsteroidWave.Direction.RIGHT].pick_random()
+	match dir:
+		AsteroidWave.Direction.LEFT:
+			# chéo sang trái: xuất hiện từ trên, lệch về phía phải để còn kịp trôi qua màn hình
+			asteroid.position = Vector2(randf_range(width * 0.3, width + 60), -asteroid.radius - 10)
+			asteroid.drift = -asteroid.speed * randf_range(0.5, 0.9)
+		AsteroidWave.Direction.RIGHT:
+			asteroid.position = Vector2(randf_range(-60, width * 0.7), -asteroid.radius - 10)
+			asteroid.drift = asteroid.speed * randf_range(0.5, 0.9)
+		_:
+			asteroid.position = Vector2(randf_range(40, width - 40), -asteroid.radius - 10)
+			asteroid.drift = randf_range(-60, 60)   # trôi hơi lệch cho đỡ đơn điệu
 	asteroid.gone.connect(_on_asteroid_gone)
 	alive += 1
 	# thêm vào cha của field (cảnh chính) cho tọa độ là tọa độ màn hình

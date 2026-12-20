@@ -11,6 +11,7 @@
 script = ExtResource("1")
 name = "Gà ninja"
 texture = ExtResource("2")
-health = 2
+health = 4
+score = 150
 radius = 30.0
 frames = Array[Texture2D]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

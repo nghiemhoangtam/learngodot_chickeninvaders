@@ -4,6 +4,7 @@ extends Area2D
 # Thiên thạch: thường (bắn vỡ được) hoặc lửa (không vỡ, đạn xuyên cũng bị chặn).
 # Hình đá được vẽ sẵn vào một texture khi sinh ra: viền gồ ghề, đổ bóng một phía, hố va chạm.
 signal gone   # biến mất vì bất kỳ lý do nào
+signal child_spawned(child)   # sinh ra mảnh con khi vỡ (field dựa vào đây để đếm số còn sống)
 
 var fire = false
 var radius = 40.0
@@ -12,14 +13,27 @@ var drift = 0.0
 var health = 3
 var spin = 0.0
 var removed = false
+
+# Thiên thạch khổng lồ: vỡ thành các mảnh nhỏ hơn và nảy trong màn hình, không bao giờ bay ra ngoài
+var splits = false
+var bounce = false
+var split_count = 2        # số mảnh khi vỡ
+var min_radius = 30.0      # mảnh có bán kính nhỏ hơn mức này thì không vỡ tiếp nữa
+var health_scale = 1.0     # hệ số nhân máu (mảnh con kế thừa)
+var child_scale = 0.6      # bán kính mảnh con = bán kính cha * hệ số này
+var velocity = Vector2.ZERO
+var entered = false        # đã vào hẳn trong màn hình (để không nảy ngược ở mép trên lúc mới xuất hiện)
 var sprite: Sprite2D
 
 func _ready():
 	add_to_group("asteroids")
 	if fire:
 		add_to_group("indestructible")
-	health = maxi(1, roundi(radius / 14.0))   # to thì trâu hơn
+	# máu tăng nhanh hơn bán kính (mũ 1.8): bán kính gấp đôi thì máu gấp ~3,5 lần.
+	# Mốc: mảnh nhỏ nhất của thiên thạch khổng lồ (bán kính ~40) có 10 máu
+	health = maxi(1, roundi(pow(radius / 11.1, 1.8) * health_scale))
 	spin = randf_range(-0.8, 0.8)
+	velocity = Vector2(drift, speed)
 
 	sprite = Sprite2D.new()
 	sprite.texture = _make_texture()
@@ -37,13 +51,33 @@ func _ready():
 		add_child(_make_flame())
 
 func _physics_process(delta):
-	position += Vector2(drift, speed) * delta
+	position += velocity * delta
 	sprite.rotation += spin * delta
 	sprite.modulate = sprite.modulate.lerp(Color.WHITE, min(delta * 10.0, 1.0))
 
 	var size = get_viewport_rect().size
+	if bounce:
+		_bounce_off_edges(size)
+		return
 	if position.y > size.y + radius + 40 or position.x < -radius - 100 or position.x > size.x + radius + 100:
 		_remove()
+
+# Nảy lại ở bốn mép màn hình
+func _bounce_off_edges(size: Vector2):
+	if position.y >= radius:
+		entered = true
+	if position.x < radius:
+		position.x = radius
+		velocity.x = absf(velocity.x)
+	elif position.x > size.x - radius:
+		position.x = size.x - radius
+		velocity.x = -absf(velocity.x)
+	if entered and position.y < radius:
+		position.y = radius
+		velocity.y = absf(velocity.y)
+	elif position.y > size.y - radius:
+		position.y = size.y - radius
+		velocity.y = -absf(velocity.y)
 
 # ---------- Hình dáng ----------
 
@@ -142,13 +176,14 @@ func _make_flame() -> CPUParticles2D:
 
 # ---------- Va chạm ----------
 
-func take_damage(amount):
+func take_damage(amount, _attacker = null):
 	sprite.modulate = Color(2.2, 2.2, 2.2)   # nháy sáng khi trúng
 	if fire:
 		return   # thiên thạch lửa không vỡ bằng đạn
 	health -= amount
 	if health <= 0:
 		Audio.play("chicken_die")
+		_split()
 		blow_up()
 	else:
 		Audio.play("chicken_hit")
@@ -156,7 +191,42 @@ func take_damage(amount):
 func _on_body_entered(body):
 	if body.has_method("take_damage"):
 		body.take_damage()
+		_split()   # thiên thạch khổng lồ đâm tàu cũng vỡ thành mảnh
 		blow_up()   # đâm vào tàu thì nổ (cả thiên thạch lửa)
+
+# Tên lửa: thiên thạch vỡ được thì chỉ bị trừ máu như đạn (để vỡ từng cấp), còn lại nổ luôn
+func rocket_hit(damage):
+	if splits:
+		take_damage(damage)
+	else:
+		blow_up()
+
+# Sinh các mảnh con tỏa ra mọi hướng. Gọi TRƯỚC blow_up() để field không thấy số còn sống về 0 giữa chừng.
+func _split():
+	if not splits or removed:
+		return
+	var child_radius = radius * child_scale
+	if child_radius < min_radius:
+		return
+	var angle0 = randf_range(0, TAU)
+	var parent = get_parent()
+	for i in split_count:
+		var child = Asteroid.new()
+		child.radius = child_radius
+		child.splits = true
+		child.bounce = true
+		child.entered = true
+		child.split_count = split_count
+		child.min_radius = min_radius
+		child.child_scale = child_scale
+		child.health_scale = health_scale
+		var dir = Vector2.RIGHT.rotated(angle0 + TAU * i / split_count + randf_range(-0.3, 0.3))
+		var v = dir * randf_range(150.0, 230.0) + velocity * 0.3
+		child.speed = v.y
+		child.drift = v.x
+		child.position = position + dir * child_radius * 0.6
+		child_spawned.emit(child)
+		parent.add_child.call_deferred(child)   # đang trong callback va chạm nên phải thêm trễ
 
 # Nổ: chớp sáng + mảnh đá (và tia lửa nếu là thiên thạch lửa), rồi biến mất.
 # Tên lửa cũng gọi hàm này.

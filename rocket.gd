@@ -3,6 +3,7 @@ extends Area2D
 @export var flight_time = 0.9
 @export var curve = 260.0
 @export var explosion_scene: PackedScene
+var shooter
 var time = 0.0
 var start: Vector2
 var middle: Vector2
@@ -35,6 +36,7 @@ func plan_path():
 func explode():
 	Audio.play("rocket_explosion")
 	var explosion = explosion_scene.instantiate()
+	explosion.shooter = shooter
 	explosion.position = global_position
 	get_tree().current_scene.add_child(explosion)
 	queue_free()

@@ -2,40 +2,14 @@
 
 [ext_resource type="Script" path="res://hud.gd" id="1_hud"]
 [ext_resource type="Texture2D" path="res://images/ship.svg" id="2_ship"]
-[ext_resource type="Texture2D" path="res://images/rocket.svg" id="3_rocket"]
+[ext_resource type="Texture2D" path="res://images/ship2.svg" id="3_ship2"]
+[ext_resource type="Texture2D" path="res://images/rocket.svg" id="4_rocket"]
 
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1_hud")
 life_icon = ExtResource("2_ship")
-rocket_icon = ExtResource("3_rocket")
-
-[node name="Margin" type="MarginContainer" parent="."]
-anchors_preset = 0
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
-
-[node name="VBox" type="VBoxContainer" parent="Margin"]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="LivesRow" type="HBoxContainer" parent="Margin/VBox"]
-layout_mode = 2
-
-[node name="RocketRow" type="HBoxContainer" parent="Margin/VBox"]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="Rockets" type="HBoxContainer" parent="Margin/VBox/RocketRow"]
-layout_mode = 2
-
-[node name="DrumBar" type="ProgressBar" parent="Margin/VBox/RocketRow"]
-custom_minimum_size = Vector2(120, 16)
-layout_mode = 2
-size_flags_vertical = 4
-max_value = 10.0
-show_percentage = false
+rocket_icon = ExtResource("4_rocket")
+life_icon_p2 = ExtResource("3_ship2")
 
 [node name="Message" type="Label" parent="."]
 anchors_preset = 15

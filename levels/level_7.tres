@@ -1,0 +1,106 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://c45wi18mt6cq8"]
+
+[ext_resource type="Script" uid="uid://dy72eqm1ne3fn" path="res://waves/asteroid_wave.gd" id="aw"]
+[ext_resource type="Script" uid="uid://d767fm63u4wh" path="res://waves/boss_phase.gd" id="bp"]
+[ext_resource type="Script" uid="uid://dqbjdo8gt448l" path="res://waves/boss_wave.gd" id="bw"]
+[ext_resource type="Script" uid="uid://h4utpl85gtgh" path="res://images/chickens/chicken_type.gd" id="ct"]
+[ext_resource type="Script" uid="uid://cnf3xb6ah1g1a" path="res://waves/chicken_wave.gd" id="cw"]
+[ext_resource type="Script" uid="uid://cknuf7a3litys" path="res://levels/level_data.gd" id="lvl"]
+[ext_resource type="Resource" path="res://images/chickens/astronaut.tres" id="t_astro"]
+[ext_resource type="Resource" path="res://images/chickens/knight.tres" id="t_knight"]
+[ext_resource type="Resource" path="res://images/chickens/ninja.tres" id="t_ninja"]
+[ext_resource type="Script" uid="uid://cb30pn0r0s80u" path="res://waves/wave_data.gd" id="wave"]
+
+[sub_resource type="Resource" id="W1"]
+script = ExtResource("cw")
+row_types = Array[ExtResource("ct")]([ExtResource("t_ninja"), ExtResource("t_ninja"), ExtResource("t_ninja"), ExtResource("t_knight")])
+columns = 9
+speed = 190.0
+egg_delay = 0.65
+descend_step = 30.0
+dive_delay = 6.3
+title = "Đội quân ninja"
+
+[sub_resource type="Resource" id="W2"]
+script = ExtResource("cw")
+entry = 1
+formation = 1
+row_types = Array[ExtResource("ct")]([ExtResource("t_astro"), ExtResource("t_knight"), ExtResource("t_astro"), ExtResource("t_knight")])
+speed = 190.0
+egg_delay = 0.6
+descend_step = 30.0
+dive_delay = 6.3
+title = "Gạch phi hành"
+
+[sub_resource type="Resource" id="W3"]
+script = ExtResource("aw")
+count = 36
+interval = 0.3
+fire_chance = 0.8
+speed_range = Vector2(304, 445)
+title = "Bão lửa lớn"
+
+[sub_resource type="Resource" id="W4"]
+script = ExtResource("cw")
+entry = 2
+formation = 3
+row_types = Array[ExtResource("ct")]([ExtResource("t_astro"), ExtResource("t_astro"), ExtResource("t_astro"), ExtResource("t_knight")])
+columns = 9
+speed = 200.0
+egg_delay = 0.6
+descend_step = 30.0
+dive_delay = 5.4
+title = "Thoi tinh nhuệ"
+
+[sub_resource type="Resource" id="P1"]
+script = ExtResource("bp")
+move_speed = 1.4
+attack_delay = 1.5
+shots = 7
+spread_degrees = 90.0
+projectile_speed = 280.0
+
+[sub_resource type="Resource" id="PS"]
+script = ExtResource("bp")
+health_threshold = 0.8
+move_speed = 1.4
+attack_delay = 2.4
+attack = 4
+shots = 3
+spread_degrees = 70.0
+projectile_speed = 230.0
+
+[sub_resource type="Resource" id="P2"]
+script = ExtResource("bp")
+health_threshold = 0.6
+move_speed = 1.8
+attack_delay = 1.4
+attack = 3
+shots = 10
+spread_degrees = 80.0
+projectile_speed = 300.0
+
+[sub_resource type="Resource" id="P3"]
+script = ExtResource("bp")
+health_threshold = 0.3
+move_speed = 2.2
+attack_delay = 1.0
+attack = 1
+shots = 4
+spread_degrees = 0.0
+projectile_speed = 360.0
+
+[sub_resource type="Resource" id="BOSS"]
+script = ExtResource("bw")
+health_multiplier = 7.0
+phases = Array[ExtResource("bp")]([SubResource("P1"), SubResource("PS"), SubResource("P2"), SubResource("P3")])
+drop_gifts = 3
+drop_drumsticks = 12
+title = "Gà Trùm"
+
+[resource]
+script = ExtResource("lvl")
+name = "Vòng đai Sao Thổ"
+health_scale = 3.0
+background_tint = Color(1.2, 1.2, 0.9, 1)
+waves = Array[ExtResource("wave")]([SubResource("W1"), SubResource("W2"), SubResource("W3"), SubResource("W4"), SubResource("BOSS")])

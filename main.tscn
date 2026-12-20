@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bn6b80q25bhta"]
 
 [ext_resource type="Script" uid="uid://bprmuo3r1rk3p" path="res://main.gd" id="1_5vw27"]
-[ext_resource type="PackedScene" uid="uid://7to0ayjec8af" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="Script" path="res://camera_shake.gd" id="17_cam"]
+[ext_resource type="PackedScene" path="res://pause_menu.tscn" id="18_pause"]
 [ext_resource type="PackedScene" uid="uid://c820lpryivp7q" path="res://gift.tscn" id="2_ycdy4"]
 [ext_resource type="Texture2D" uid="uid://dmid7uxbwyn5f" path="res://images/background.png" id="7_w48qg"]
 [ext_resource type="PackedScene" path="res://hud.tscn" id="8_hud"]
@@ -12,6 +13,13 @@
 [ext_resource type="Resource" path="res://levels/level_1.tres" id="13_l1"]
 [ext_resource type="Resource" path="res://levels/level_2.tres" id="14_l2"]
 [ext_resource type="Resource" path="res://levels/level_3.tres" id="15_l3"]
+[ext_resource type="Resource" path="res://levels/level_4.tres" id="24_l4"]
+[ext_resource type="Resource" path="res://levels/level_5.tres" id="25_l5"]
+[ext_resource type="Resource" path="res://levels/level_6.tres" id="26_l6"]
+[ext_resource type="Resource" path="res://levels/level_7.tres" id="27_l7"]
+[ext_resource type="Resource" path="res://levels/level_8.tres" id="28_l8"]
+[ext_resource type="Resource" path="res://levels/level_9.tres" id="29_l9"]
+[ext_resource type="Resource" path="res://levels/level_10.tres" id="30_l10"]
 [ext_resource type="Resource" path="res://images/weapons/gift_pool.tres" id="16_pool"]
 
 [node name="Main" type="Node2D" unique_id=901148368]
@@ -24,12 +32,16 @@ texture = ExtResource("7_w48qg")
 centered = false
 script = ExtResource("10_bg")
 
-[node name="Player" parent="." unique_id=228960145 instance=ExtResource("1_ig7tw")]
-
 [node name="LevelManager" type="Node" parent="."]
 script = ExtResource("11_lm")
-levels = Array[ExtResource("12_ld")]([ExtResource("13_l1"), ExtResource("14_l2"), ExtResource("15_l3")])
+levels = Array[ExtResource("12_ld")]([ExtResource("13_l1"), ExtResource("14_l2"), ExtResource("15_l3"), ExtResource("24_l4"), ExtResource("25_l5"), ExtResource("26_l6"), ExtResource("27_l7"), ExtResource("28_l8"), ExtResource("29_l9"), ExtResource("30_l10")])
 
 [node name="HUD" parent="." instance=ExtResource("8_hud")]
 
 [node name="GameOver" parent="." instance=ExtResource("9_go")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+anchor_mode = 0
+script = ExtResource("17_cam")
+
+[node name="PauseMenu" parent="." instance=ExtResource("18_pause")]

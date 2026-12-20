@@ -9,6 +9,14 @@ enum Formation {
 	PYRAMID,   # hình tháp: hàng trên hẹp, hàng dưới rộng, tối đa columns con
 }
 
+enum Entry {
+	DROP,       # cả đàn rơi từ trên xuống
+	SIDES,      # từng hàng bay vào xen kẽ từ hai bên (trái, phải, trái...)
+	COLUMNS,    # từng cột đổ xuống từ trên, lần lượt trái sang phải
+	DIAGONAL,   # bay chéo từ một góc trên, thành làn sóng chéo
+}
+
+@export var entry: Entry = Entry.DROP
 @export var formation: Formation = Formation.GRID
 @export var row_types: Array[ChickenType]   # loại gà của từng hàng, từ trên xuống
 @export var columns = 8
@@ -16,8 +24,12 @@ enum Formation {
 @export var speed = 100.0          # tốc độ đi ngang
 @export var egg_delay = 1.0        # trung bình mấy giây rơi một trứng
 @export var descend_step = 0.0     # tiến xuống bao nhiêu pixel mỗi lần quay đầu (0: không xuống)
-@export var descend_limit_y = 430.0   # hàng gà thấp nhất không được xuống quá y này
-@export var start_y = 120.0
+@export var descend_limit_y = 380.0   # hàng gà thấp nhất không được xuống quá y này (tàu ở khoảng y=570)
+@export var start_y = 100.0
+const START_BOTTOM = 300.0   # lúc mới vào, hàng thấp nhất không quá y này (chừa chỗ để đàn tiến xuống)
+const MIN_Y_SQUEEZE = 0.65   # nén khoảng cách hàng tối đa đến mức này (gà không đè nhau)
+var effective_start_y = 100.0
+@export var dive_delay = 10.0         # trung bình mấy giây một con lao xuống tàu (0: không lao)
 
 func start(parent: Node) -> Node:
 	var flock = Flock.new()
@@ -27,6 +39,20 @@ func start(parent: Node) -> Node:
 
 # Trả về danh sách ô: mỗi phần tử là [vị trí so với tâm đàn, loại gà]
 func get_cells() -> Array:
+	var cells = _raw_cells()
+	# Nhiều hàng thì nén khoảng cách hàng và/hoặc đẩy đàn lên cao, để đàn không chiếm quá nửa màn hình
+	var lowest = 0.0
+	for cell in cells:
+		lowest = max(lowest, cell[0].y)
+	effective_start_y = start_y
+	if lowest > 0.0:
+		var squeeze = clamp((START_BOTTOM - start_y) / lowest, MIN_Y_SQUEEZE, 1.0)
+		for cell in cells:
+			cell[0].y *= squeeze
+		effective_start_y = clamp(START_BOTTOM - lowest * squeeze, 60.0, start_y)
+	return cells
+
+func _raw_cells() -> Array:
 	var cells = []
 	var n = row_types.size()
 	match formation:

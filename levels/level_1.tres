@@ -1,62 +1,46 @@
-[gd_resource type="Resource" script_class="LevelData" format=3]
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://bqwp335be6jng"]
 
-[ext_resource type="Script" path="res://levels/level_data.gd" id="lvl"]
-[ext_resource type="Script" path="res://waves/wave_data.gd" id="wave"]
-[ext_resource type="Script" path="res://waves/chicken_wave.gd" id="cw"]
-[ext_resource type="Script" path="res://waves/asteroid_wave.gd" id="aw"]
-[ext_resource type="Script" path="res://waves/boss_wave.gd" id="bw"]
-[ext_resource type="Script" path="res://waves/boss_phase.gd" id="bp"]
-[ext_resource type="Script" path="res://images/chickens/chicken_type.gd" id="ct"]
-[ext_resource type="Resource" path="res://images/chickens/normal.tres" id="t_normal"]
-[ext_resource type="Resource" path="res://images/chickens/chick.tres" id="t_chick"]
+[ext_resource type="Script" uid="uid://dy72eqm1ne3fn" path="res://waves/asteroid_wave.gd" id="aw"]
+[ext_resource type="Script" uid="uid://d767fm63u4wh" path="res://waves/boss_phase.gd" id="bp"]
+[ext_resource type="Script" uid="uid://dqbjdo8gt448l" path="res://waves/boss_wave.gd" id="bw"]
+[ext_resource type="Script" uid="uid://h4utpl85gtgh" path="res://images/chickens/chicken_type.gd" id="ct"]
+[ext_resource type="Script" uid="uid://cnf3xb6ah1g1a" path="res://waves/chicken_wave.gd" id="cw"]
+[ext_resource type="Script" uid="uid://cknuf7a3litys" path="res://levels/level_data.gd" id="lvl"]
+[ext_resource type="Resource" uid="uid://xjonmfu1l7xg" path="res://images/chickens/chick.tres" id="t_chick"]
+[ext_resource type="Resource" uid="uid://d4bc00gytg676" path="res://images/chickens/normal.tres" id="t_normal"]
+[ext_resource type="Script" uid="uid://cb30pn0r0s80u" path="res://waves/wave_data.gd" id="wave"]
 
 [sub_resource type="Resource" id="W1"]
 script = ExtResource("cw")
-title = "Khởi động"
-formation = 0
 row_types = Array[ExtResource("ct")]([ExtResource("t_normal"), ExtResource("t_normal"), ExtResource("t_chick")])
-columns = 8
-speed = 100.0
-egg_delay = 1.0
-descend_step = 0.0
+dive_delay = 0.0
+title = "Khởi động"
 
 [sub_resource type="Resource" id="W2"]
 script = ExtResource("cw")
-title = "Xếp gạch"
+entry = 2
 formation = 1
 row_types = Array[ExtResource("ct")]([ExtResource("t_normal"), ExtResource("t_chick"), ExtResource("t_normal"), ExtResource("t_chick")])
 columns = 7
 speed = 120.0
-egg_delay = 1.0
 descend_step = 20.0
+title = "Xếp gạch"
 
 [sub_resource type="Resource" id="W3"]
 script = ExtResource("cw")
-title = "Chữ V"
+entry = 3
 formation = 2
 row_types = Array[ExtResource("ct")]([ExtResource("t_normal"), ExtResource("t_normal"), ExtResource("t_normal"), ExtResource("t_normal"), ExtResource("t_chick")])
-columns = 8
 speed = 130.0
-egg_delay = 1.0
 descend_step = 20.0
+title = "Chữ V"
 
 [sub_resource type="Resource" id="W4"]
 script = ExtResource("aw")
 title = "Mưa thiên thạch"
-count = 12
-interval = 0.7
-fire_chance = 0.0
-speed_range = Vector2(180, 300)
 
 [sub_resource type="Resource" id="W5"]
 script = ExtResource("bp")
-health_threshold = 1.0
-move_speed = 1.0
-attack_delay = 1.8
-attack = 0
-shots = 5
-spread_degrees = 60.0
-projectile_speed = 260.0
 
 [sub_resource type="Resource" id="W6"]
 script = ExtResource("bp")
@@ -70,15 +54,10 @@ projectile_speed = 320.0
 
 [sub_resource type="Resource" id="W7"]
 script = ExtResource("bw")
-title = "Gà Trùm"
-boss_count = 1
-health_multiplier = 1.0
 phases = Array[ExtResource("bp")]([SubResource("W5"), SubResource("W6")])
-drop_gifts = 2
-drop_drumsticks = 8
+title = "Gà Trùm"
 
 [resource]
 script = ExtResource("lvl")
 name = "Quỹ đạo Trái Đất"
-background_tint = Color(1, 1, 1, 1)
 waves = Array[ExtResource("wave")]([SubResource("W1"), SubResource("W2"), SubResource("W3"), SubResource("W4"), SubResource("W7")])
