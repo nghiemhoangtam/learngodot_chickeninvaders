@@ -26,8 +26,10 @@ const LEVELS_LOST_ON_DEATH = 2
 @export var gifts_per_level: Array[int] = []
 var level = 1
 var gift_progress = 0
+var firing_enabled = true   # tắt trong cảnh chuyển level
 
 func _ready():
+	add_to_group("players")   # boss tìm người chơi để nhắm
 	leveled_up.connect(_on_leveled_up)
 
 # Hiệu ứng lên cấp đạn: tiếng, tàu nháy sáng và phồng nhẹ, chữ nổi bay lên
@@ -62,10 +64,10 @@ func _physics_process(delta):
 	global_position = global_position.clamp(Vector2.ZERO, get_viewport_rect().size)
 
 	cooldown -= delta
-	if Input.is_action_pressed("shoot") and cooldown <= 0:
+	if firing_enabled and Input.is_action_pressed("shoot") and cooldown <= 0:
 		shoot()
 		cooldown = current_stats().fire_delay
-	if Input.is_action_just_pressed("rocket") and rockets > 0:
+	if firing_enabled and Input.is_action_just_pressed("rocket") and rockets > 0:
 		launch_rocket()
 
 # Dữ liệu cấp hiện tại. Loại đạn chưa khai báo `levels` thì dùng số gốc của WeaponType.

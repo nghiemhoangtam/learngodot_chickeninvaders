@@ -14,7 +14,8 @@ func _physics_process(delta):
 	position += Vector2.UP.rotated(rotation) * weapon.speed * delta
 
 func _on_area_entered(area):
-	if area.is_in_group("chickens"):
+	if area.is_in_group("chickens") or area.is_in_group("asteroids"):
 		area.take_damage(stats.damage)
-		if not stats.pierce:
+		# đạn xuyên vẫn bị thiên thạch lửa (không vỡ) chặn lại
+		if not stats.pierce or area.is_in_group("indestructible"):
 			queue_free()

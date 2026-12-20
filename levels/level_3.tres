@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" path="res://levels/level_data.gd" id="lvl"]
+[ext_resource type="Script" path="res://waves/wave_data.gd" id="wave"]
+[ext_resource type="Script" path="res://waves/chicken_wave.gd" id="cw"]
+[ext_resource type="Script" path="res://waves/asteroid_wave.gd" id="aw"]
+[ext_resource type="Script" path="res://waves/boss_wave.gd" id="bw"]
+[ext_resource type="Script" path="res://waves/boss_phase.gd" id="bp"]
+[ext_resource type="Script" path="res://images/chickens/chicken_type.gd" id="ct"]
+[ext_resource type="Resource" path="res://images/chickens/knight.tres" id="t_knight"]
+[ext_resource type="Resource" path="res://images/chickens/ninja.tres" id="t_ninja"]
+[ext_resource type="Resource" path="res://images/chickens/astronaut.tres" id="t_astro"]
+
+[sub_resource type="Resource" id="W1"]
+script = ExtResource("cw")
+title = "Phi hành gia"
+formation = 1
+row_types = Array[ExtResource("ct")]([ExtResource("t_astro"), ExtResource("t_knight"), ExtResource("t_astro"), ExtResource("t_knight"), ExtResource("t_ninja")])
+columns = 7
+speed = 150.0
+egg_delay = 0.8
+descend_step = 30.0
+
+[sub_resource type="Resource" id="W2"]
+script = ExtResource("aw")
+title = "Bão lửa"
+count = 20
+interval = 0.5
+fire_chance = 0.5
+speed_range = Vector2(220, 380)
+
+[sub_resource type="Resource" id="W3"]
+script = ExtResource("cw")
+title = "Chữ V lớn"
+formation = 2
+row_types = Array[ExtResource("ct")]([ExtResource("t_astro"), ExtResource("t_astro"), ExtResource("t_knight"), ExtResource("t_knight"), ExtResource("t_ninja")])
+columns = 8
+speed = 160.0
+egg_delay = 0.8
+descend_step = 30.0
+
+[sub_resource type="Resource" id="W4"]
+script = ExtResource("cw")
+title = "Hình thoi cuối"
+formation = 3
+row_types = Array[ExtResource("ct")]([ExtResource("t_astro"), ExtResource("t_astro"), ExtResource("t_astro"), ExtResource("t_astro"), ExtResource("t_astro")])
+columns = 8
+speed = 150.0
+egg_delay = 0.8
+descend_step = 30.0
+
+[sub_resource type="Resource" id="W5"]
+script = ExtResource("bp")
+health_threshold = 1.0
+move_speed = 1.0
+attack_delay = 1.6
+attack = 0
+shots = 5
+spread_degrees = 60.0
+projectile_speed = 280.0
+
+[sub_resource type="Resource" id="W6"]
+script = ExtResource("bp")
+health_threshold = 0.6
+move_speed = 1.4
+attack_delay = 1.2
+attack = 1
+shots = 3
+spread_degrees = 0.0
+projectile_speed = 340.0
+
+[sub_resource type="Resource" id="W7"]
+script = ExtResource("bp")
+health_threshold = 0.3
+move_speed = 1.8
+attack_delay = 0.9
+attack = 3
+shots = 6
+spread_degrees = 110.0
+projectile_speed = 320.0
+
+[sub_resource type="Resource" id="W8"]
+script = ExtResource("bw")
+title = "Tam Trùm"
+boss_count = 3
+health_multiplier = 1.0
+phases = Array[ExtResource("bp")]([SubResource("W5"), SubResource("W6"), SubResource("W7")])
+drop_gifts = 3
+drop_drumsticks = 12
+
+[resource]
+script = ExtResource("lvl")
+name = "Hành tinh Gà"
+background_tint = Color(1.3, 0.9, 0.9, 1)
+waves = Array[ExtResource("wave")]([SubResource("W1"), SubResource("W2"), SubResource("W3"), SubResource("W4"), SubResource("W8")])

@@ -2,37 +2,33 @@
 
 [ext_resource type="Script" uid="uid://bprmuo3r1rk3p" path="res://main.gd" id="1_5vw27"]
 [ext_resource type="PackedScene" uid="uid://7to0ayjec8af" path="res://player.tscn" id="1_ig7tw"]
-[ext_resource type="Script" uid="uid://bkr3n3xls70qr" path="res://flock.gd" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://c820lpryivp7q" path="res://gift.tscn" id="2_ycdy4"]
-[ext_resource type="PackedScene" uid="uid://la3cpt3y4r62" path="res://chicken.tscn" id="3_7mycd"]
-[ext_resource type="Script" uid="uid://dy7qojv1jbjcs" path="res://images/weapons/weapon_type.gd" id="3_w48qg"]
-[ext_resource type="Script" uid="uid://h4utpl85gtgh" path="res://images/chickens/chicken_type.gd" id="4_272bh"]
-[ext_resource type="Resource" uid="uid://ryu2tmhcw0fq" path="res://images/weapons/plasma.tres" id="4_vivmo"]
-[ext_resource type="Resource" uid="uid://dww0ti4mnvd2v" path="res://images/weapons/laser.tres" id="5_2cqfq"]
-[ext_resource type="Resource" uid="uid://d4bc00gytg676" path="res://images/chickens/normal.tres" id="5_5vw27"]
-[ext_resource type="Resource" uid="uid://xjonmfu1l7xg" path="res://images/chickens/chick.tres" id="6_kek77"]
-[ext_resource type="Resource" uid="uid://bn4rcv04ev04o" path="res://images/weapons/spread.tres" id="6_yaehf"]
-[ext_resource type="PackedScene" uid="uid://bptbgce1wtghq" path="res://egg.tscn" id="7_272bh"]
 [ext_resource type="Texture2D" uid="uid://dmid7uxbwyn5f" path="res://images/background.png" id="7_w48qg"]
 [ext_resource type="PackedScene" path="res://hud.tscn" id="8_hud"]
 [ext_resource type="PackedScene" path="res://game_over.tscn" id="9_go"]
+[ext_resource type="Script" path="res://background.gd" id="10_bg"]
+[ext_resource type="Script" path="res://level_manager.gd" id="11_lm"]
+[ext_resource type="Script" path="res://levels/level_data.gd" id="12_ld"]
+[ext_resource type="Resource" path="res://levels/level_1.tres" id="13_l1"]
+[ext_resource type="Resource" path="res://levels/level_2.tres" id="14_l2"]
+[ext_resource type="Resource" path="res://levels/level_3.tres" id="15_l3"]
+[ext_resource type="Resource" path="res://images/weapons/gift_pool.tres" id="16_pool"]
 
 [node name="Main" type="Node2D" unique_id=901148368]
 script = ExtResource("1_5vw27")
 gift_scene = ExtResource("2_ycdy4")
-gift_weapons = Array[ExtResource("3_w48qg")]([ExtResource("4_vivmo"), ExtResource("5_2cqfq"), ExtResource("6_yaehf")])
+gift_pool = ExtResource("16_pool")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1174592861]
 texture = ExtResource("7_w48qg")
 centered = false
+script = ExtResource("10_bg")
 
 [node name="Player" parent="." unique_id=228960145 instance=ExtResource("1_ig7tw")]
 
-[node name="Flock" type="Node2D" parent="." unique_id=151903161]
-script = ExtResource("2_0xm2m")
-chicken_scene = ExtResource("3_7mycd")
-row_types = Array[ExtResource("4_272bh")]([ExtResource("5_5vw27"), ExtResource("5_5vw27"), ExtResource("6_kek77")])
-egg_scene = ExtResource("7_272bh")
+[node name="LevelManager" type="Node" parent="."]
+script = ExtResource("11_lm")
+levels = Array[ExtResource("12_ld")]([ExtResource("13_l1"), ExtResource("14_l2"), ExtResource("15_l3")])
 
 [node name="HUD" parent="." instance=ExtResource("8_hud")]
 

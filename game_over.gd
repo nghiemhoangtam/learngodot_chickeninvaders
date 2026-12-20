@@ -6,7 +6,8 @@ func _ready():
 	hide()
 	restart_button.pressed.connect(_on_restart_pressed)
 
-func open():
+func open(victory = false):
+	$Center/VBox/Title.text = "CHIẾN THẮNG!" if victory else "GAME OVER"
 	show()
 	get_tree().paused = true
 	# Chờ một chút mới cho nút nhận phím, để không bấm nhầm Space khi đang bắn dở

@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://boss.gd" id="1_boss"]
+[ext_resource type="Resource" path="res://images/chickens/boss.tres" id="2_type"]
+[ext_resource type="PackedScene" path="res://egg.tscn" id="3_egg"]
+[ext_resource type="PackedScene" path="res://gift.tscn" id="4_gift"]
+[ext_resource type="Resource" path="res://images/weapons/gift_pool.tres" id="5_pool"]
+[ext_resource type="PackedScene" path="res://drumstick.tscn" id="6_drum"]
+[ext_resource type="Texture2D" path="res://images/drumstick.svg" id="7_dtex"]
+[ext_resource type="PackedScene" path="res://explosion.tscn" id="8_expl"]
+
+[node name="Boss" type="Area2D" groups=["chickens"]]
+script = ExtResource("1_boss")
+type = ExtResource("2_type")
+egg_scene = ExtResource("3_egg")
+gift_scene = ExtResource("4_gift")
+gift_pool = ExtResource("5_pool")
+drumstick_scene = ExtResource("6_drum")
+drumstick_texture = ExtResource("7_dtex")
+explosion_scene = ExtResource("8_expl")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
